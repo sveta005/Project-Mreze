@@ -5,8 +5,15 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Klijent"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        
-    </Grid>
+        Title="Castle Defense – Igrač" Height="450" Width="800">
+    <DockPanel Margin="10">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="IP servera:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <TextBox x:Name="TxtIpServera" Text="127.0.0.1" Width="120" Margin="0,0,10,0"/>
+            <Button x:Name="BtnPrijava" Content="Prijavi se" Width="90" Click="BtnPrijava_Click"/>
+            <TextBlock x:Name="TxtStatus" Text="Nisi prijavljen" VerticalAlignment="Center" Margin="12,0,0,0"/>
+        </StackPanel>
+        <TextBlock DockPanel.Dock="Top" Text="Moje karte:" FontWeight="SemiBold" Margin="0,0,0,4"/>
+        <ListBox x:Name="LstKarte"/>
+    </DockPanel>
 </Window>

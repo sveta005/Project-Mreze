@@ -26,5 +26,19 @@ namespace Zajednicko
         {
             return Naziv;
         }
+
+
+        public static Karta IzPoruke(string tekst)
+        {
+            string[] delovi = tekst.Split('#');
+            if (delovi.Length < 2)
+            {
+                return new Karta(tekst, "");
+            }
+            return new Karta(delovi[0], delovi[1]);
+
+        }
+
     }
+
 }
