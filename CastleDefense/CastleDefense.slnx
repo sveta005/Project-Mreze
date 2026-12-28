@@ -1,5 +1,4 @@
 <Solution>
-  <Folder Name="/Solution Items/" />
   <Project Path="Klijent/Klijent.csproj" />
   <Project Path="Server/Server.csproj" />
   <Project Path="Zajednicko/Zajednicko.csproj" />
