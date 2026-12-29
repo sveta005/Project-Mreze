@@ -13,7 +13,33 @@
             <Button x:Name="BtnPrijava" Content="Prijavi se" Width="90" Click="BtnPrijava_Click"/>
             <TextBlock x:Name="TxtStatus" Text="Nisi prijavljen" VerticalAlignment="Center" Margin="12,0,0,0"/>
         </StackPanel>
+
+        <TextBlock x:Name="TxtMojaAdresa" DockPanel.Dock="Top" Text="Moja UDP adresa za zamjenu: -" Margin="0,0,0,6"/>
         <TextBlock DockPanel.Dock="Top" Text="Moje karte:" FontWeight="SemiBold" Margin="0,0,0,4"/>
+
+        <StackPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <Button x:Name="BtnIzbaci" Content="Izbaci kartu" Width="110" Click="BtnIzbaci_Click"/>
+                <TextBlock Text="Zamjena sa (IP:port):" VerticalAlignment="Center" Margin="16,0,6,0"/>
+                <TextBox x:Name="TxtZamjenaAdresa" Width="140"/>
+                <Button x:Name="BtnZamijeni" Content="Zamijeni" Width="90" Margin="6,0,0,0" Click="BtnZamijeni_Click"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Traka:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <TextBox x:Name="TxtTraka" Width="40" Text="1"/>
+                <TextBlock Text="Zona:" VerticalAlignment="Center" Margin="12,0,6,0"/>
+                <ComboBox x:Name="CmbZona" Width="110" SelectedIndex="0">
+                    <ComboBoxItem Content="Strelac"/>
+                    <ComboBoxItem Content="Vitez"/>
+                    <ComboBoxItem Content="Macevalac"/>
+                </ComboBox>
+                <TextBlock Text="Protivnik (od 0):" VerticalAlignment="Center" Margin="12,0,6,0"/>
+                <TextBox x:Name="TxtProtivnik" Width="40" Text="0"/>
+                <Button x:Name="BtnOdigraj" Content="Odigraj" Width="90" Margin="12,0,0,0" Click="BtnOdigraj_Click"/>
+                <Button x:Name="BtnPreskoci" Content="Preskoči potez" Width="110" Margin="6,0,0,0" Click="BtnPreskoci_Click"/>
+            </StackPanel>
+        </StackPanel>
+
         <ListBox x:Name="LstKarte"/>
     </DockPanel>
 </Window>
