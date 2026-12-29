@@ -85,6 +85,9 @@ namespace Server
                 List<Karta> karte = igra.Spil.Izvuci(5);
                 mreza.Posalji(igrac, "KARTE|" + string.Join(";", karte.Select(k => k.UPoruku())));
             }
+            igra.ZapocniIgru();
+            PrikaziTrake();
+            Log("Početni protivnici postavljeni u Strelac zonu. U listi protivnika ostalo " + igra.Protivnici.Count);
             kartePodijeljene = true;
             TxtStatus.Text = "Igra počela";
             Log("Svakom igraču poslato po 5 karata. U špilu je ostalo " + igra.Spil.BrojKarata);
