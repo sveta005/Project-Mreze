@@ -57,26 +57,27 @@ namespace Klijent
 
         }
 
-        public List<Karta> PrimiKarte()
+        public PristiglaPoruka PrimiPoruku()
         {
-            List<Karta> karte = new List<Karta>();
             if (!Povezan || tcp.Available == 0)
             {
-                return karte;
+                return PristiglaPoruka.Nista();
             }
             int primljeno = tcp.Receive(bafer);
-            string poruka = Encoding.UTF8.GetString(bafer, 0, primljeno);
-            if (!poruka.StartsWith("KARTE|"))
-            {
-                return karte;
-            }
-            foreach (string deo in poruka.Substring("KARTE|".Length).Split(';'))
+            return new PristiglaPoruka(true, Encoding.UTF8.GetString(bafer, 0, primljeno));
+        }
+
+        public static List<Karta> ProcitajKarte(string poruka)
+        {
+            List<Karta> karte = new List<Karta>();
+            string sadrzaj = poruka.Substring("KARTE|".Length);
+            foreach (string deo in sadrzaj.Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries))
             {
                 karte.Add(Karta.IzPoruke(deo));
             }
-
             return karte;
         }
+
 
         public void Posalji(string poruka)
         {

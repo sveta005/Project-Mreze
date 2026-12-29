@@ -68,19 +68,56 @@ namespace Klijent
             }
 
             ObradiZamjenu();
-            List<Karta> karte = veza.PrimiKarte();
-
-            if (karte.Count == 0)
+            PristiglaPoruka poruka = veza.PrimiPoruku();
+            if (poruka.Stigla)
             {
-                return;
+                ObradiPoruku(poruka.Tekst);
             }
+        }
 
-            mojeKarte = karte;
+
+
+        private void ObradiPoruku(string poruka)
+        {
+            if (poruka.StartsWith("KARTE|"))
+            {
+                mojeKarte.AddRange(VezaSaServerom.ProcitajKarte(poruka));
+                ZapocniPotez();
+            }
+            else if (poruka == "KRAJ_POTEZA")
+            {
+                int nedostaje = 5 - mojeKarte.Count;
+                veza.Posalji("NEDOSTAJE|" + nedostaje);
+                TxtStatus.Text = "Svi su odigrali, tražim " + nedostaje + " novih karata...";
+            }
+            else if (poruka.StartsWith("KRAJ|"))
+            {
+                ZavrsiIgru(poruka.Substring("KRAJ|".Length));
+            }
+        }
+
+        private void ZapocniPotez()
+        {
             potezZavrsen = false;
             izbacio = false;
             zamjenaIskoristena = false;
             PrikaziKarte();
             TxtStatus.Text = "Tvoj potez";
+        }
+
+        private void ZavrsiIgru(string rezultat)
+        {
+            tajmer.Stop();
+            potezZavrsen = true;
+            if (rezultat == "POBJEDA")
+            {
+                TxtStatus.Text = "POBJEDA! Svi protivnici su pobijeđeni.";
+            }
+            else
+            {
+                TxtStatus.Text = "PORAZ. Sve zidine su srušene.";
+            }
+            MessageBox.Show(TxtStatus.Text, "Kraj igre");
         }
 
         private void PrikaziKarte()
