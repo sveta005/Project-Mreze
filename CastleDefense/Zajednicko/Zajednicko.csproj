@@ -4,7 +4,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{DBDD8064-04F2-45B2-BFDF-7C0AAFC5EF75}</ProjectGuid>
+    <ProjectGuid>{36FE3F8D-080E-BF60-987E-2D2C05E7F61B}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Zajednicko</RootNamespace>
@@ -41,9 +41,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BojaTrake.cs" />
     <Compile Include="Karta.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Protivnik.cs" />
+    <Compile Include="Traka.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
