@@ -55,6 +55,10 @@
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
     </ApplicationDefinition>
+    <Compile Include="KontrolorIgre.cs" />
+    <Compile Include="MrezaServera.cs" />
+    <Compile Include="Spil.cs" />
+    <Compile Include="TrakaPrikaz.cs" />
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
